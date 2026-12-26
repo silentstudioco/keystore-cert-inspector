@@ -258,10 +258,12 @@
     <section class="card">
       <h2>Freemium vs. Pro Tier Comparison</h2>
       <p>
-        The plugin uses a JetBrains Marketplace Freemium model. Core single-file inspection and repository risk
-        preview remain free forever (<code>optional="true"</code>). Pro features are unlocked via JetBrains
-        Marketplace Merchant of Record (<code>PSILENTKSCERT</code>) with a <strong>30-day free trial</strong>,
-        <strong>19 EUR/year</strong> (individual), or <strong>39 EUR/year</strong> (commercial).
+        The plugin uses a JetBrains Marketplace Freemium model. Both Free and Pro evaluate up to 5,000 matching
+        repository files; Free remains free forever (<code>optional="true"</code>) for single-file inspection and
+        a top-10 risk preview. Pro (<code>PSILENTKSCERT</code>, <strong>30-day free trial</strong>) is built for
+        one concrete team audit workflow: <strong>unlock protected JKS/PKCS12 keystores in one batch, spot the
+        nearest expiration dates across the full repository inventory, and export a lossless Markdown or JSON
+        audit report</strong>.
       </p>
       <table>
         <thead>
@@ -337,7 +339,7 @@
       <h3>3. Repository Expiry &amp; Hygiene Scan</h3>
       <ul>
         <li>Run the repository scan from the tool window to evaluate up to 5,000 matching files under your project root.</li>
-        <li>Free users receive the top-10 highest-risk preview. Pro users (<code>PSILENTKSCERT</code>) can browse all up to 5,000 rows, unlock multiple JKS/PKCS12 files with comma-separated passwords (<code>char[][]</code> wiped immediately), and export lossless Markdown or JSON audit reports.</li>
+        <li>Free users receive the top-10 highest-risk preview. Pro users (<code>PSILENTKSCERT</code>) run the complete team audit pass in one step: enter comma-separated JKS/PKCS12 passwords once in memory (<code>char[][]</code> wiped immediately), sort and inspect the nearest expiration dates across all up to 5,000 evaluated rows, and export a lossless Markdown or JSON audit report.</li>
       </ul>
     </section>
   </main>
