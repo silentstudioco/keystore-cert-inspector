@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms / EULA - Silent Keystore &amp; X.509 Inspector | Silent Software</title>
+  <meta name="description" content="End User License Agreement (EULA) and Terms of Use for Silent Keystore &amp; X.509 Inspector (PSILENTKSCERT) by Silent Software.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+    main {
+      padding: 32px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    h1 { font-size: 1.8rem; margin: 0 0 10px; }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 6px;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-title" href="./index.html">Silent Keystore &amp; X.509 Inspector</a>
+        <span class="brand-sub">Silent Software - Documentation &amp; Trust Center</span>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <a href="./index.html">Overview &amp; Guide</a>
+        <a href="./privacy.html">Privacy &amp; Security</a>
+        <a href="./terms.html" class="active">Terms / EULA</a>
+        <a href="./support.html">Support &amp; SLA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>End User License Agreement (EULA) &amp; Terms</h1>
+      <p>
+        This End User License Agreement ("Agreement") governs your use of the JetBrains IDE plugin
+        <strong>Silent Keystore &amp; X.509 Inspector</strong> (plugin ID <code>co.silentstudio.keystoreinspector</code>,
+        product code <code>PSILENTKSCERT</code>) provided by <strong>Silent Software</strong>.
+      </p>
+      <p>
+        By installing, activating, or using the plugin, you agree to the terms of this Agreement.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. License Tiers &amp; JetBrains Marketplace Merchant of Record</h2>
+      <ul>
+        <li>
+          <strong>Freemium License (Free Forever):</strong> The base feature set (<code>optional="true"</code>) is
+          licensed free of charge for individual and commercial use, including single-file read-only inspection,
+          full X.509 chain and SAN/SHA-256/SHA-1 inspection, single-file in-memory password unlock, one-click
+          <code>openssl</code>/<code>keytool</code> CLI equivalents, Paste PEM/JWT scratch tab, and top-10
+          highest-risk repository preview (up to 5,000 matching files evaluated).
+        </li>
+        <li>
+          <strong>Paid &amp; Trial Pro Licenses (<code>PSILENTKSCERT</code>):</strong> Pro features - including the
+          full browsable up-to-5,000-row results table, batch comma-separated JKS/PKCS12 in-memory password unlock,
+          and one-click lossless Markdown and JSON expiry audit export - are sold and fulfilled exclusively through
+          <strong>JetBrains Marketplace</strong> acting as Merchant of Record.
+        </li>
+        <li>
+          <strong>Trial &amp; Pricing:</strong> Pro licenses include a 30-day free trial via JetBrains Marketplace
+          and are available at 19 EUR/year for individual licenses and 39 EUR/year for commercial licenses, subject
+          to JetBrains Marketplace billing, renewal, tax, and refund policies.
+        </li>
+        <li>
+          <strong>Restrictions:</strong> You may not reverse engineer, decompile, circumvent licensing checks, or
+          redistribute the plugin outside authorized JetBrains Marketplace channels.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Scope Disclaimer (Informational Hygiene Audit Only)</h2>
+      <div class="callout">
+        <strong>Important Scope Disclaimer:</strong> Silent Keystore &amp; X.509 Inspector is an informational
+        temporal validity (<code>notBefore</code>/<code>notAfter</code>/<code>exp</code>), metadata, and keystore
+        hygiene audit tool. It does <strong>NOT</strong> perform cryptographic PKIX CA trust-chain validation,
+        CRL/OCSP revocation checks, or JWT cryptographic signature verification.
+      </div>
+      <p>
+        Do not rely on the plugin as a substitute for full cryptographic trust verification, certificate authority
+        validation, revocation checking, or runtime security enforcement. Repository scans are bounded to 5,000
+        matching files under the project root, with any files beyond 5,000 marked as unevaluated.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <p>
+        THE PLUGIN IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+        INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+        TITLE, AND NON-INFRINGEMENT.
+      </p>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL SILENT SOFTWARE BE LIABLE FOR ANY
+        INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, CERTIFICATES,
+        UPTIME, OR PROFITS ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE PLUGIN, EVEN IF
+        ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. SILENT SOFTWARE'S TOTAL AGGREGATE LIABILITY UNDER THIS
+        AGREEMENT SHALL NOT EXCEED THE AMOUNT ACTUALLY PAID BY YOU FOR THE PRO LICENSE (<code>PSILENTKSCERT</code>)
+        IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR ZERO FOR FREE TIER USERS).
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Contact</h2>
+      <p>
+        Questions regarding this Agreement may be directed to Silent Software at
+        <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Copyright 2026 Silent Software. All rights reserved.</span>
+      <span>
+        Contact: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> |
+        <a href="./index.html">Overview &amp; Guide</a> |
+        <a href="./privacy.html">Privacy &amp; Security</a> |
+        <a href="./support.html">Support &amp; SLA</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview &amp; Guide - Silent Keystore &amp; X.509 Inspector | Silent Software</title>
+  <meta name="description" content="Documentation and Trust Center for Silent Keystore &amp; X.509 Inspector (co.silentstudio.keystoreinspector, PSILENTKSCERT) by Silent Software.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+    main {
+      padding: 32px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    .callout-info {
+      background: var(--accent-soft);
+      border: 1px solid #93c5fd;
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 18px 0 8px;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .meta-item {
+      background: var(--surface-alt);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .meta-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-title" href="./index.html">Silent Keystore &amp; X.509 Inspector</a>
+        <span class="brand-sub">Silent Software - Documentation &amp; Trust Center</span>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <a href="./index.html" class="active">Overview &amp; Guide</a>
+        <a href="./privacy.html">Privacy &amp; Security</a>
+        <a href="./terms.html">Terms / EULA</a>
+        <a href="./support.html">Support &amp; SLA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Silent Keystore &amp; X.509 Inspector</h1>
+      <p>
+        <strong>Silent Keystore &amp; X.509 Inspector</strong> is a local, read-only JetBrains IDE plugin by
+        <strong>Silent Software</strong> for temporal validity, metadata, and keystore hygiene auditing across
+        Java keystores, PKCS#12 archives, X.509 certificates, and JWT payloads directly inside your IDE.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Plugin ID</span>
+          <code>co.silentstudio.keystoreinspector</code>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Product Code</span>
+          <code>PSILENTKSCERT</code>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Verified Compatibility</span>
+          IntelliJ IDEA 2026.1.4
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Portal Base URL</span>
+          <code>https://silentstudioco.github.io/keystore-cert-inspector/</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Supported Formats &amp; Inspection Scope</h2>
+      <p>
+        The plugin performs local, read-only temporal validity (<code>notBefore</code>, <code>notAfter</code>, and
+        JWT <code>exp</code>), metadata, and keystore hygiene inspection for the following file extensions:
+      </p>
+      <ul>
+        <li><strong>Keystores &amp; Truststores:</strong> <code>.jks</code>, <code>.ks</code>, <code>.truststore</code>, <code>.p12</code>, <code>.pfx</code></li>
+        <li><strong>X.509 Certificates:</strong> <code>.pem</code>, <code>.crt</code>, <code>.cer</code>, <code>.der</code></li>
+        <li><strong>JSON Web Tokens:</strong> <code>.jwt</code></li>
+      </ul>
+      <div class="callout">
+        <strong>Explicit Scope Boundary:</strong> Silent Keystore &amp; X.509 Inspector inspects local temporal validity
+        and metadata only. It does <strong>NOT</strong> perform cryptographic PKIX CA trust-chain validation,
+        CRL/OCSP revocation checks, or JWT cryptographic signature verification.
+      </div>
+      <p>
+        Both Free and Pro tiers evaluate up to <strong>5,000 matching files</strong> under the project root. If a
+        repository contains more than 5,000 matching files, files beyond the 5,000-file cap are explicitly marked
+        so audit boundaries remain transparent.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Freemium vs. Pro Tier Comparison</h2>
+      <p>
+        The plugin uses a JetBrains Marketplace Freemium model. Core single-file inspection and repository risk
+        preview remain free forever (<code>optional="true"</code>). Pro features are unlocked via JetBrains
+        Marketplace Merchant of Record (<code>PSILENTKSCERT</code>) with a <strong>30-day free trial</strong>,
+        <strong>19 EUR/year</strong> (individual), or <strong>39 EUR/year</strong> (commercial).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Free Tier (<code>optional="true"</code>, Free Forever)</th>
+            <th>Pro Tier (<code>PSILENTKSCERT</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Repository File Scan Limit</td>
+            <td>Evaluates up to 5,000 matching files under project root (marks files beyond 5,000)</td>
+            <td>Evaluates up to 5,000 matching files under project root (marks files beyond 5,000)</td>
+          </tr>
+          <tr>
+            <td>Single-File Read-Only Editor Tab</td>
+            <td>Included for <code>.jks</code>, <code>.ks</code>, <code>.truststore</code>, <code>.p12</code>, <code>.pfx</code>, <code>.pem</code>, <code>.crt</code>, <code>.cer</code>, <code>.der</code>, and <code>.jwt</code></td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>X.509 Chain &amp; Fingerprint Details</td>
+            <td>Full X.509 chain, SAN, SHA-256, and SHA-1 inspection</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>In-Memory Password Unlock</td>
+            <td>Single-file in-memory password unlock (<code>char[]</code> wiped immediately)</td>
+            <td>Batch comma-separated JKS/PKCS12 in-memory password unlock (<code>char[][]</code> wiped immediately)</td>
+          </tr>
+          <tr>
+            <td>CLI &amp; Scratch Utilities</td>
+            <td>One-click <code>openssl</code>/<code>keytool</code> CLI equivalents; Paste PEM/JWT scratch tab</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Repository Audit View</td>
+            <td>Top-10 highest-risk repository preview</td>
+            <td>Full browsable up-to-5,000-row results table</td>
+          </tr>
+          <tr>
+            <td>Audit Report Export</td>
+            <td>Not included</td>
+            <td>One-click lossless Markdown &amp; JSON expiry audit export</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Quick Start Guide</h2>
+      <h3>1. Inspecting a Single File</h3>
+      <ul>
+        <li>Open any supported keystore, certificate, or <code>.jwt</code> file in your JetBrains IDE to view the read-only inspector tab.</li>
+        <li>For password-protected JKS or PKCS12 files, enter the password in the single-file prompt; it is held in a <code>char[]</code> buffer and wiped immediately after parsing.</li>
+        <li>Use the one-click <code>openssl</code> or <code>keytool</code> buttons to copy equivalent CLI commands to your clipboard when needed.</li>
+      </ul>
+      <h3>2. Paste PEM / JWT Scratch Tab</h3>
+      <ul>
+        <li>Open the <strong>Paste PEM/JWT</strong> scratch tab in the tool window to inspect temporary certificate blocks or JWT payloads without saving them to disk.</li>
+      </ul>
+      <h3>3. Repository Expiry &amp; Hygiene Scan</h3>
+      <ul>
+        <li>Run the repository scan from the tool window to evaluate up to 5,000 matching files under your project root.</li>
+        <li>Free users receive the top-10 highest-risk preview. Pro users (<code>PSILENTKSCERT</code>) can browse all up to 5,000 rows, unlock multiple JKS/PKCS12 files with comma-separated passwords (<code>char[][]</code> wiped immediately), and export lossless Markdown or JSON audit reports.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Copyright 2026 Silent Software. All rights reserved.</span>
+      <span>
+        Contact: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> |
+        <a href="./privacy.html">Privacy &amp; Security</a> |
+        <a href="./terms.html">Terms / EULA</a> |
+        <a href="./support.html">Support &amp; SLA</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

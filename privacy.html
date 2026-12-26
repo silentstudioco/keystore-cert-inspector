@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy &amp; Security - Silent Keystore &amp; X.509 Inspector | Silent Software</title>
+  <meta name="description" content="Privacy and security architecture for Silent Keystore &amp; X.509 Inspector by Silent Software.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+    main {
+      padding: 32px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .callout-info {
+      background: var(--accent-soft);
+      border: 1px solid #93c5fd;
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    h1 { font-size: 1.8rem; margin: 0 0 10px; }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 6px;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-title" href="./index.html">Silent Keystore &amp; X.509 Inspector</a>
+        <span class="brand-sub">Silent Software - Documentation &amp; Trust Center</span>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <a href="./index.html">Overview &amp; Guide</a>
+        <a href="./privacy.html" class="active">Privacy &amp; Security</a>
+        <a href="./terms.html">Terms / EULA</a>
+        <a href="./support.html">Support &amp; SLA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Privacy &amp; Security Posture</h1>
+      <p>
+        <strong>Silent Keystore &amp; X.509 Inspector</strong> (<code>co.silentstudio.keystoreinspector</code>,
+        product code <code>PSILENTKSCERT</code>) is engineered by <strong>Silent Software</strong> to operate
+        entirely inside your local JetBrains IDE JVM. Your certificates, keystores, passwords, and JWTs remain
+        under your exclusive local control.
+      </p>
+      <div class="callout-info">
+        <strong>Core Security Guarantee:</strong> Zero external network egress, zero telemetry, zero analytics,
+        and zero AI APIs. Private keys and passwords never leave local JVM memory and are never written to disk.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Data Handling &amp; Security Controls</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Control Area</th>
+            <th>Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>External Network Egress</td>
+            <td>
+              <strong>None.</strong> The plugin initiates zero outbound network connections. It does not perform
+              remote CRL/OCSP lookups, remote schema fetches, or background update pings. (Pro license verification
+              is handled natively by the JetBrains IDE licensing subsystem.)
+            </td>
+          </tr>
+          <tr>
+            <td>Telemetry, Analytics &amp; AI APIs</td>
+            <td>
+              <strong>None.</strong> No usage analytics, crash telemetry, tracking beacons, or external AI/LLM APIs
+              are integrated or invoked.
+            </td>
+          </tr>
+          <tr>
+            <td>Keystore Password Handling</td>
+            <td>
+              Single-file unlock (Free and Pro) reads passwords into a local <code>char[]</code> buffer and wipes
+              the array immediately after keystore parsing. Batch unlock (Pro) uses <code>char[][]</code> buffers
+              that are wiped immediately after each batch operation. Passwords are never logged, cached to disk,
+              or persisted in IDE settings.
+            </td>
+          </tr>
+          <tr>
+            <td>Private Key &amp; Secret Material</td>
+            <td>
+              All inspection is strictly read-only. Private keys and keystore passwords never leave local JVM memory
+              and are never written to disk by the plugin.
+            </td>
+          </tr>
+          <tr>
+            <td>Clipboard Access</td>
+            <td>
+              Clipboard copy operations (such as copying SHA-256/SHA-1 fingerprints or <code>openssl</code>/<code>keytool</code>
+              CLI equivalents) occur <strong>only on explicit user click</strong>. The plugin never reads from or
+              monitors the system clipboard in the background.
+            </td>
+          </tr>
+          <tr>
+            <td>Local Audit Exports (Pro)</td>
+            <td>
+              Lossless Markdown and JSON expiry audit exports are copied directly to your system clipboard in memory only when
+              explicitly triggered by the user (zero temporary files written to disk), and contain certificate
+              metadata, temporal validity findings, or selected JWT claims rather than private keys or passwords.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Local File Access &amp; Repository Scanning</h2>
+      <ul>
+        <li>The plugin reads matching files (<code>.jks</code>, <code>.ks</code>, <code>.truststore</code>, <code>.p12</code>, <code>.pfx</code>, <code>.pem</code>, <code>.crt</code>, <code>.cer</code>, <code>.der</code>, <code>.jwt</code>) only within your open project root or when explicitly opened/pasted by you in the IDE.</li>
+        <li>Repository scans are bounded to a maximum of 5,000 matching files under the project root; any files beyond 5,000 are marked without unbounded traversal.</li>
+        <li>If you contact Silent Software support at <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>, never attach private keys, <code>.jks</code>/<code>.p12</code> files, or production secrets.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Copyright 2026 Silent Software. All rights reserved.</span>
+      <span>
+        Contact: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> |
+        <a href="./index.html">Overview &amp; Guide</a> |
+        <a href="./terms.html">Terms / EULA</a> |
+        <a href="./support.html">Support &amp; SLA</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
